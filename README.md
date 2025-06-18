@@ -1,13 +1,17 @@
 # App name: CarGo – A Simple Car Rental Web App
-##Objective:
+
+## Objective:
 To build a responsive and interactive car rental application where users can browse available cars, filter by category, book rentals, and manage their bookings — using ReactJS for UI and Redux Toolkit for state management.
-##Core Technologies:
+
+##C ore Technologies:
 ReactJS (functional components, hooks) 
 React Router 
 Redux Toolkit
 Use mock data for mock api for data from server
+TailwindCSS for responsiveness
 
-##Key Features:
+## Key Features:
+
 1. **Car Listing Page**
 Display a list of cars with image, name, price per day, model, and availability. 
 Users can filter cars based on: 
