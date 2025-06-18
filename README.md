@@ -3,7 +3,7 @@
 ## Objective:
 To build a responsive and interactive car rental application where users can browse available cars, filter by category, book rentals, and manage their bookings — using ReactJS for UI and Redux Toolkit for state management.
 
-##C ore Technologies:
+## Core Technologies:
 ReactJS (functional components, hooks) 
 React Router 
 Redux Toolkit
