@@ -1,51 +1,49 @@
-# App name: CarGo – A Simple Car Rental Web App
+# App name: E-commerce Platform – A Simple E-commerce Web App
 
 ## Objective:
-To build a responsive and interactive car rental application where users can browse available cars, filter by category, book rentals, and manage their bookings — using ReactJS for UI and Redux Toolkit for state management.
+In this capstone project, you will design and implement an E-Commerce Platform that allows users to browse products, add items to their cart, place orders, and manage their profiles. The system should support functionalities such as product management, user registration, shopping cart operations, order processing, and search functionality — using **ReactJS for UI **and Redux Toolkit for state management. Write proper unit tests for all components.
 
-## Core Technologies:
-ReactJS (functional components, hooks) 
-React Router 
-Redux Toolkit
-Use mock data for mock api for data from server
-TailwindCSS for responsiveness
+### Core Technologies:
 
-## Key Features:
+-ReactJS (functional components, hooks)
+-React Router
+-Redux Toolkit
+-Use mock data for mock api for data from server
+-TailwindCSS for responsiveness
+-TypeScript
+-React Testing library
 
-1. **Car Listing Page**
-Display a list of cars with image, name, price per day, model, and availability. 
-Users can filter cars based on: 
-Category (SUV, Sedan, Hatchback)
-Price range
-Availability
+### Key Features:
 
-2. **Car Details Page**
-On clicking a car, show a detailed view: 
-Full description
-Specifications (e.g., seats, transmission, fuel type)
-Book Now button (if available)
+1. Product Management
 
-3. **Booking Flow**
-Users can select pickup and return dates. 
-Show calculated rental cost based on number of days. 
-Save booking to Redux state. 
-Show booking confirmation with reference number. 
+-Add new products
+-Update product details
+-Delete products
+-Search for products by name, category, or price range
 
-4. **Registration Page**
-Form with fields: Name, Email, Password, Confirm Password 
-Form validation (basic: required fields, email format, password match) 
+2. User Management
 
-5. **Login Page**
-Email and Password input 
-Auth logic: validate against stored users 
-On success, redirect to home/dashboard 
-Store auth token or flag in localStorage for session persistence
+-Register new users
+-Update user profiles
+-Delete users
+-Authenticate users (login/logout)
 
-6. **User Dashboard**
-View current and past bookings 
-Option to cancel a booking
-Display user information from registration
-Option to edit user information
+3. Shopping Cart
 
+-Add items to the cart
+-Remove items from the cart
+-View cart contents
+-Calculate total price
 
+4. Order Processing
 
+-Place orders
+-View order history
+-Track order status
+
+5. Search and Reporting
+
+-Generate reports of sales
+-List top-selling products
+-Search functionality
