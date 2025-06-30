@@ -15,34 +15,34 @@ In this capstone project, you will design and implement an E-Commerce Platform t
 
 ### Key Features:
 
-1. Product Management
+#### 1. Product Management
 
 - Add new products
 - Update product details
 - Delete products
 - Search for products by name, category, or price range
 
-2. User Management
+#### 2. User Management
 
 - Register new users
 - Update user profiles
 - Delete users
 - Authenticate users (login/logout)
 
-3. Shopping Cart
+#### 3. Shopping Cart
 
 - Add items to the cart
 - Remove items from the cart
 - View cart contents
 - Calculate total price
 
-4. Order Processing
+#### 4. Order Processing
 
 - Place orders
 - View order history
 - Track order status
 
-5. Search and Reporting
+#### 5. Search and Reporting
 
 - Generate reports of sales
 - List top-selling products
