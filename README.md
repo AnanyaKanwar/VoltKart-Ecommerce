@@ -5,13 +5,13 @@ In this capstone project, you will design and implement an E-Commerce Platform t
 
 ### Core Technologies:
 
--ReactJS (functional components, hooks)
--React Router
--Redux Toolkit
--Use mock data for mock api for data from server
--TailwindCSS for responsiveness
--TypeScript
--React Testing library
+- ReactJS (functional components, hooks)
+- React Router
+- Redux Toolkit
+- Use mock data for mock api for data from server
+- TailwindCSS for responsiveness
+- TypeScript
+- React Testing library
 
 ### Key Features:
 
