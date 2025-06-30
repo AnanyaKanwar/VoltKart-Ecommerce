@@ -1,7 +1,7 @@
 # App name: E-commerce Platform – A Simple E-commerce Web App
 
 ## Objective:
-In this capstone project, you will design and implement an E-Commerce Platform that allows users to browse products, add items to their cart, place orders, and manage their profiles. The system should support functionalities such as product management, user registration, shopping cart operations, order processing, and search functionality — using **ReactJS for UI **and Redux Toolkit for state management. Write proper unit tests for all components.
+In this capstone project, you will design and implement an E-Commerce Platform that allows users to browse products, add items to their cart, place orders, and manage their profiles. The system should support functionalities such as product management, user registration, shopping cart operations, order processing, and search functionality — using ReactJS for UI and Redux Toolkit for state management. Write proper unit tests for all components.
 
 ### Core Technologies:
 
