@@ -1,0 +1,12 @@
+{
+  "restartable": "rs",
+  "ignore": [
+    ".git",
+    "node_modules",
+    "uploads/",
+    ".env",
+    "dist/"
+  ],
+  "delay": 500,
+  "ext": "js,json"
+}
