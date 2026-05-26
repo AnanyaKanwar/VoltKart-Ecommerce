@@ -8,5 +8,5 @@
     "dist/"
   ],
   "delay": 500,
-  "ext": "js,json"
+  "ext": "ts,json"
 }

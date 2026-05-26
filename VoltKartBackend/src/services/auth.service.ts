@@ -33,14 +33,15 @@ class AuthService {
         user: user.toJSON()
       };
     } catch (error) {
+      const err = error as any;
       // Handle MongoDB E11000 duplicate key error
-      if (error.code === 11000) {
-        const field = Object.keys(error.keyPattern)[0];
+      if (err.code === 11000) {
+        const field = Object.keys(err.keyPattern)[0];
         throw new Error(`${field} already registered`);
       }
       // Handle validation errors
-      if (error.name === 'ValidationError') {
-        const messages = Object.values(error.errors).map(err => err.message);
+      if (err.name === 'ValidationError') {
+        const messages = Object.values(err.errors).map((validationErr: any) => validationErr.message);
         throw new Error(messages.join(', '));
       }
       throw error;

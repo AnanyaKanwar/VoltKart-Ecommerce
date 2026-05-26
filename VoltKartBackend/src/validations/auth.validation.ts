@@ -2,7 +2,7 @@
  * Validation Rules for Authentication
  */
 const validateRegister = (data) => {
-  const errors = {};
+  const errors = {} as Record<string, string>;
 
   if (!data.name || data.name.trim() === '') {
     errors.name = 'Name is required';
@@ -27,7 +27,7 @@ const validateRegister = (data) => {
 };
 
 const validateLogin = (data) => {
-  const errors = {};
+  const errors = {} as Record<string, string>;
 
   if (!data.email) {
     errors.email = 'Email is required';

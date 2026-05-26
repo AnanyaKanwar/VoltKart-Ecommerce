@@ -13,10 +13,10 @@ class ProductService {
   /**
    * Get all products with filtering
    */
-  async getAllProducts(filters = {}) {
+  async getAllProducts(filters: any = {}) {
     const { category, search, sortBy = 'createdAt', order = -1, page = 1, limit = 10 } = filters;
 
-    let query = {};
+    let query: any = {};
 
     // Handle category filter - support both ID and slug
     if (category) {
