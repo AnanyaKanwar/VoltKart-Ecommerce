@@ -1,0 +1,361 @@
+<!-- TOP BAR -->
+<div class="bg-[#010F1C] px-4 sm:px-6 lg:px-20 sm:mb-[40px]">
+  <div
+    class="mx-auto flex h-[40px] w-full max-w-[1320px] items-center justify-between px-2 sm:px-4"
+  >
+    <div class="flex items-center gap-2">
+      <img
+        src="/assets/Logo/SVG.png"
+        alt="Shipping"
+        width="20"
+        height="18"
+        class="h-[18px] w-[20px] opacity-80"
+      />
+      <p class="m-0 font-roboto text-[13px] text-white/80 hidden sm:block">
+        FREE Express Shipping On Orders $570+
+      </p>
+    </div>
+    <div class="flex items-center gap-4 text-white/90 text-sm relative">
+      <!-- Language -->
+      <div class="relative group cursor-pointer">
+        <button class="flex items-center gap-1">
+          English
+          <span>▾</span>
+        </button>
+
+        <div
+          class="absolute right-0 mt-2 w-28 bg-white text-black shadow-lg rounded hidden group-hover:block z-[60]"
+        >
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">English</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">Hindi</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">French</p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-4 w-px bg-white/30"></div>
+
+      <!-- Currency -->
+      <div class="relative group cursor-pointer">
+        <button class="flex items-center gap-1">
+          USD
+          <span>▾</span>
+        </button>
+
+        <div
+          class="absolute right-0 mt-2 w-24 bg-white text-black shadow-lg rounded hidden group-hover:block z-[60]"
+        >
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">USD</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">INR</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">EUR</p>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="h-4 w-px bg-white/30" *ngIf="isLoggedIn()"></div>
+
+      <!-- Settings (Only if logged in) -->
+      <div class="relative cursor-pointer" *ngIf="isLoggedIn()">
+        <button 
+          class="flex items-center gap-1"
+          (click)="toggleAccountMenu()"
+        >
+          Account
+          <span>▾</span>
+        </button>
+
+        <div
+          class="absolute right-0 mt-2 w-36 bg-white text-black shadow-lg rounded z-[60]"
+          [class.hidden]="!showAccountMenu"
+        >
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">Profile</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer">Orders</p>
+          <p class="px-3 py-2 hover:bg-gray-100 cursor-pointer" (click)="logout()">Logout</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="border-b border-[#EAEBED] px-4 sm:px-6 lg:px-20 mr-0 sm:mr-2">
+  <div
+    class="mx-auto flex h-[60px] sm:h-[104px] w-full max-w-[1320px] items-center justify-between px-2 sm:px-4 flex-wrap lg:flex-nowrap gap-2 sm:gap-4 py-3 sm:py-4 lg:py-0"
+  >
+    <!-- Logo -->
+    <a href="/" class="flex-shrink-0 h-full flex items-center overflow-hidden">
+      <img
+        src="/assets/Logo/LogoImage.png"
+        alt="VoltKart"
+        class="h-[160%] w-auto object-cover object-center"
+      />
+    </a>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      (click)="toggleMobileMenu()"
+      id="mobile-menu-toggle"
+      class="lg:hidden flex items-center justify-center w-8 h-8 text-[#010F1C] order-3"
+      aria-label="Toggle menu"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"
+        ></path>
+      </svg>
+    </button>
+
+    <!-- Search Bar -->
+    <div class="order-4 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-[556px]">
+      <div class="flex h-[40px] sm:h-[50px] items-center border-2 border-[#CFCFCF]">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search..."
+          class="h-full flex-1 pl-3 sm:pl-4 lg:pl-9 outline-none text-xs sm:text-sm"
+        />
+        <div class="hidden sm:flex h-5 w-px bg-[#CFCFCF]"></div>
+        <select
+          id="category-select"
+          aria-label="Product category filter"
+          class="hidden sm:block h-full px-2 sm:px-4 outline-none text-xs sm:text-sm bg-transparent"
+        >
+          <option value="">Category</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Wearables">Wearables</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Mobiles">Mobiles</option>
+          <option value="Tablets">Tablets</option>
+        </select>
+        <button
+          id="search-btn"
+          class="h-full w-[40px] sm:w-[60px] bg-[#CFCFCF] hover:bg-[#bbb] transition-colors flex items-center justify-center"
+        >
+          <img src="/assets/Logo/search.png" alt="Search" width="20" height="20" class="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+
+    <!-- User Actions -->
+    <div class="order-2 lg:order-3 flex items-center gap-2 sm:gap-4 lg:gap-8">
+      <!-- If Logged In -->
+      <div *ngIf="isLoggedIn()" class="hidden md:flex items-center gap-2">
+        <div
+          class="w-9 h-9 sm:w-11 sm:h-11 rounded-full border-2 border-[#CFCFCF] flex items-center justify-center flex-shrink-0"
+        >
+          <img src="/assets/Logo/usericon.png" alt="User" width="20" height="20" class="w-4 h-4" />
+        </div>
+        <div class="hidden lg:block">
+          <p class="text-[#767A7D] text-xs m-0">Welcome</p>
+          <p class="text-[#010F1C] text-xs sm:text-sm font-medium m-0">{{ currentUserName() }}</p>
+        </div>
+      </div>
+
+      <!-- If Not Logged In -->
+      <div *ngIf="!isLoggedIn()" class="hidden md:flex items-center gap-3">
+        <button 
+          (click)="goToLogin()"
+          class="px-3 py-1 text-xs sm:text-sm text-[#010F1C] hover:text-[#405ff2] transition">
+          Sign In
+        </button>
+        <div class="h-4 w-px bg-[#CFCFCF]"></div>
+        <button 
+          (click)="goToSignup()"
+          class="px-3 py-1 text-xs sm:text-sm text-[#010F1C] hover:text-[#405ff2] transition">
+          Sign Up
+        </button>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <img
+          src="/assets/Icons/arrows.png"
+          alt="Compare"
+          width="24"
+          height="24"
+          class="w-5 h-5 sm:w-6 sm:h-6 cursor-pointer hover:opacity-70"
+        />
+        <div class="relative cursor-pointer hover:opacity-70" id="like-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 sm:w-6 sm:h-6" style="color: #405ff2;">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span
+            id="like-count"
+            class="absolute -top-2 -right-2 bg-[#405ff2] text-white text-xs rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center font-bold hidden text-[10px] sm:text-xs"
+            [class.hidden]="likeService.getLikedCount() === 0">
+            {{ likeService.getLikedCount() }}
+          </span>
+        </div>
+        <div class="relative cursor-pointer hover:opacity-70" id="cart-icon-wrapper">
+          <img
+            src="/assets/Icons/cart.png"
+            alt="Cart"
+            width="24"
+            height="24"
+            class="w-5 h-5 sm:w-6 sm:h-6"
+            id="cart-icon"
+          />
+          <span
+            id="cart-count"
+            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center font-bold text-[10px] sm:text-xs"
+            [class.hidden]="cartService.getCartCount() === 0">
+            {{ cartService.getCartCount() }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+    <!-- NAVIGATION -->
+    <nav id="mobile-nav" class="hidden lg:block border-b border-[#EAEBED] px-4 sm:px-6 lg:px-20">
+      <div class="mx-auto flex flex-col lg:flex-row h-auto lg:h-[50px] w-full max-w-[1320px] items-start lg:items-center justify-between px-2 sm:px-4 gap-2 lg:gap-0 py-3 lg:py-0">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center relative w-full lg:w-auto">
+          <!-- All Categories -->
+          <div class="relative group cursor-pointer">
+            <!-- Trigger Button -->
+            <div class="flex items-center gap-3 bg-black text-white px-4 lg:px-6 py-2 lg:h-[50px] hover:bg-gray-800 transition-colors rounded lg:rounded-none w-full lg:w-auto">
+              <img src="/assets/Logo/threeline.png" alt="Menu" width="20" height="20" class="w-5 h-5 brightness-0 invert" />
+              <span class="font-medium text-sm">All Categories</span>
+              <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+
+            <!-- Categories Dropdown Menu -->
+            <div class="absolute top-full left-0 hidden group-hover:block bg-white border border-[#EAEBED] shadow-lg rounded-b-lg z-40 w-full sm:w-56 mt-0 lg:mt-0">
+              <div class="py-2">
+                <a href="/shop/electronics" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Electronics</a>
+                <a href="/shop/wearables" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Wearables</a>
+                <a href="/shop/accessories" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Accessories</a>
+                <a href="/products" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Mobiles</a>
+                <a href="/products" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Tablets</a>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Menu Items -->
+          <div class="flex flex-col lg:flex-row items-start lg:items-center ml-0 lg:ml-2 w-full lg:w-auto gap-1 lg:gap-0">
+            <!-- Home -->
+            <a href="/home" class="px-2 lg:px-3 py-1 lg:py-2 text-[#010F1C] lg:text-sm font-medium hover:text-blue-600 transition-colors block w-full lg:w-auto">Home</a>
+            
+            <!-- Shop Dropdown -->
+            <div class="relative group cursor-pointer px-2 lg:px-3 py-1 lg:py-2 w-full lg:w-auto">
+              <div class="flex items-center gap-1 text-[#010F1C] lg:text-sm font-medium hover:text-blue-600 transition-colors">
+                Shop
+                <span class="text-xs">▾</span>
+              </div>
+              <div class="absolute left-0 top-full hidden group-hover:block bg-white border border-[#EAEBED] shadow-lg rounded z-40 w-48 mt-0">
+                <div class="py-2">
+                  <a href="/shop/electronics" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Electronics</a>
+                  <a href="/shop/wearables" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Wearables</a>
+                  <a href="/shop/accessories" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Accessories</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Products Dropdown -->
+            <div class="relative group cursor-pointer px-2 lg:px-3 py-1 lg:py-2 w-full lg:w-auto">
+              <a href="/products" class="flex items-center gap-1 text-[#010F1C] lg:text-sm font-medium hover:text-[#405ff2] transition-colors">
+                Products
+                <span class="text-xs">▾</span>
+              </a>
+              <div class="absolute left-0 top-full hidden group-hover:block bg-white border border-[#EAEBED] shadow-lg rounded z-40 w-48 mt-0">
+                <div class="py-2">
+                  <a href="/products" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] font-medium transition-colors border-b border-[#EAEBED]">View All Products</a>
+                  <a href="/products/latest" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Latest</a>
+                  <a href="/products/popular" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Popular</a>
+                  <a href="/products/featured" class="block px-4 py-2 hover:bg-[#F3F5F7] text-sm text-[#010F1C] transition-colors">Featured</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Coupons -->
+            <a href="#" class="px-2 lg:px-3 py-1 lg:py-2 text-[#010F1C] lg:text-sm font-medium hover:text-blue-600 transition-colors block w-full lg:w-auto">Coupons</a>
+            
+            <!-- Blog Dropdown -->
+            <div class="relative group cursor-pointer px-2 lg:px-3 py-1 lg:py-2 w-full lg:w-auto">
+              <div class="flex items-center gap-1 text-[#010F1C] lg:text-sm font-medium hover:text-blue-600 transition-colors">
+                Blog
+                <span class="text-xs">▾</span>
+              </div>
+              <div class="absolute left-0 top-full hidden group-hover:block bg-white border border-[#EAEBED] shadow-lg rounded z-40 w-48 mt-0">
+                <div class="py-2">
+                  <div class="px-4 py-2 hover:bg-[#F3F5F7] cursor-pointer text-sm text-[#010F1C] transition-colors">Technology</div>
+                  <div class="px-4 py-2 hover:bg-[#F3F5F7] cursor-pointer text-sm text-[#010F1C] transition-colors">Reviews</div>
+                  <div class="px-4 py-2 hover:bg-[#F3F5F7] cursor-pointer text-sm text-[#010F1C] transition-colors">Guides</div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Contact -->
+            <a href="#" class="px-2 lg:px-3 py-1 lg:py-2 text-[#010F1C] lg:text-sm font-medium hover:text-blue-600 transition-colors block w-full lg:w-auto">Contact</a>
+          </div>
+        </div>
+        <!-- Hotline -->
+        <div class="flex items-center gap-2 text-sm lg:text-base">
+          <img src="/assets/Logo/phone.png" alt="Phone" width="20" height="20" class="w-5 h-5" />
+          <div>
+            <p class="text-[#55585B] text-xs m-0">Hotline:</p>
+            <p class="text-[#010F1C] text-xs sm:text-sm font-semibold m-0">+(402) 763 282 46</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MOBILE HAMBURGER MENU -->
+    <div *ngIf="showMobileMenu" class="lg:hidden border-b border-[#EAEBED] bg-white animate-slideDown">
+      <div class="px-4 sm:px-6 py-4">
+        <!-- Mobile Navigation Menu -->
+        <nav class="flex flex-col gap-1">
+          <!-- Home -->
+          <a href="/home" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Home</a>
+          
+          <!-- Shop -->
+          <a href="/shop" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Shop</a>
+          
+          <!-- Products -->
+          <a href="/products" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Products</a>
+          
+          <!-- Coupons -->
+          <a href="#" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Coupons</a>
+          
+          <!-- Blog -->
+          <a href="#" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Blog</a>
+          
+          <!-- Contact -->
+          <a href="#" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors block rounded hover:bg-[#F3F5F7]">Contact</a>
+
+          <!-- Divider -->
+          <div class="my-2 border-t border-[#EAEBED]"></div>
+
+          <!-- Login/Signup or Account Menu -->
+          <div *ngIf="!isLoggedIn()" class="flex flex-col gap-2">
+            <button 
+              (click)="goToLogin(); closeMobileMenu()"
+              class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors text-left rounded hover:bg-[#F3F5F7]">
+              Sign In
+            </button>
+            <button 
+              (click)="goToSignup(); closeMobileMenu()"
+              class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors text-left rounded hover:bg-[#F3F5F7]">
+              Sign Up
+            </button>
+          </div>
+
+          <div *ngIf="isLoggedIn()" class="flex flex-col gap-2">
+            <p class="px-3 py-2 text-[#55585B] text-xs m-0">Welcome</p>
+            <p class="px-3 text-[#010F1C] text-sm font-medium m-0">{{ currentUserName() }}</p>
+            <a href="#" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors rounded hover:bg-[#F3F5F7]">Profile</a>
+            <a href="#" (click)="closeMobileMenu()" class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-[#405ff2] transition-colors rounded hover:bg-[#F3F5F7]">Orders</a>
+            <button 
+              (click)="logout(); closeMobileMenu()"
+              class="px-3 py-2 text-[#010F1C] text-sm font-medium hover:text-red-600 transition-colors text-left rounded hover:bg-[#F3F5F7]">
+              Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>

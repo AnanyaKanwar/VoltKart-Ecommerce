@@ -1,0 +1,249 @@
+<!-- PAYMENT PAGE -->
+<section class="py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-20 bg-gradient-to-b from-white via-slate-50 to-indigo-50 min-h-screen">
+  <div class="mx-auto w-full max-w-[1320px]">
+
+    <!-- Success Message -->
+    <div *ngIf="paymentSuccess"
+      class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-lg p-8 text-center max-w-md">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-[#010F1C] mb-2">Payment Successful!</h2>
+        <p class="text-[#55585B] mb-4">Thank you for your purchase</p>
+        <p class="text-sm text-[#405FF2] font-medium">Order #{{orderNumber}}</p>
+        <p class="text-xs text-[#55585B] mt-2">Redirecting to home...</p>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="mb-8 sm:mb-10">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-[#55585B]">
+        <a href="/" class="hover:text-[#405FF2] transition">Home</a>
+        <span>/</span>
+        <a href="/checkout" class="hover:text-[#405FF2] transition">Checkout</a>
+        <span>/</span>
+        <span class="text-[#010F1C] font-medium">Payment</span>
+      </div>
+    </div>
+
+    <!-- Page Title -->
+    <div class="mb-10 sm:mb-14">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#010F1C]">
+        Complete Your Payment
+      </h1>
+      <p class="text-xs sm:text-sm lg:text-base text-[#55585B] mt-2">
+        Secure payment processing
+      </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Payment Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white border border-[#EAEBED] rounded-lg p-6 sm:p-8">
+
+          <!-- Error Message -->
+          <div *ngIf="paymentError" class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+            <p class="text-sm text-red-700">{{paymentError}}</p>
+          </div>
+
+          <!-- Card Details Section -->
+          <div class="mb-8">
+            <h2 class="text-lg font-bold text-[#010F1C] mb-4">Card Details</h2>
+
+            <!-- Cardholder Name -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-[#010F1C] mb-2">Cardholder Name</label>
+              <input
+                type="text"
+                [(ngModel)]="cardName"
+                placeholder="John Doe"
+                class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+              />
+            </div>
+
+            <!-- Card Number -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-[#010F1C] mb-2">Card Number</label>
+              <input
+                type="text"
+                [(ngModel)]="cardNumber"
+                (input)="formatCardNumber()"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+              />
+            </div>
+
+            <!-- Expiry & CVV -->
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-[#010F1C] mb-2">Expiry Date</label>
+                <input
+                  type="text"
+                  [(ngModel)]="expiryDate"
+                  (input)="formatExpiryDate()"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-[#010F1C] mb-2">CVV</label>
+                <input
+                  type="text"
+                  [(ngModel)]="cvv"
+                  placeholder="123"
+                  maxlength="3"
+                  class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing Address Section -->
+          <div class="mb-8 border-t border-[#EAEBED] pt-8">
+            <h2 class="text-lg font-bold text-[#010F1C] mb-4">Billing Address</h2>
+
+            <!-- Email -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-[#010F1C] mb-2">Email</label>
+              <input
+                type="email"
+                [(ngModel)]="email"
+                placeholder="example@email.com"
+                class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+              />
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-[#010F1C] mb-2">Phone Number</label>
+              <input
+                type="tel"
+                [(ngModel)]="phone"
+                placeholder="+1 (555) 123-4567"
+                class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+              />
+            </div>
+
+            <!-- Address -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-[#010F1C] mb-2">Address</label>
+              <input
+                type="text"
+                [(ngModel)]="address"
+                placeholder="123 Main Street"
+                class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+              />
+            </div>
+
+            <!-- City, State, ZIP -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-[#010F1C] mb-2">City</label>
+                <input
+                  type="text"
+                  [(ngModel)]="city"
+                  placeholder="New York"
+                  class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-[#010F1C] mb-2">State</label>
+                <input
+                  type="text"
+                  [(ngModel)]="state"
+                  placeholder="NY"
+                  class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-[#010F1C] mb-2">ZIP Code</label>
+                <input
+                  type="text"
+                  [(ngModel)]="zipCode"
+                  placeholder="10001"
+                  class="w-full px-4 py-2.5 border border-[#CFCFCF] rounded-lg focus:outline-none focus:border-[#405FF2]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-4">
+            <button
+              (click)="goBack()"
+              class="flex-1 py-3 border border-[#CFCFCF] text-[#010F1C] rounded-lg font-semibold hover:bg-gray-50 transition">
+              Back to Checkout
+            </button>
+            <button
+              (click)="processPayment()"
+              [disabled]="isProcessing"
+              class="flex-1 py-3 bg-[#010F1C] text-white rounded-lg font-semibold hover:bg-[#02203a] transition disabled:opacity-50 disabled:cursor-not-allowed">
+              {{ isProcessing ? 'Processing...' : 'Pay $' + totalAmount.toFixed(2) }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="lg:col-span-1">
+        <div class="bg-white border border-[#EAEBED] rounded-lg p-6 sticky top-20">
+
+          <h2 class="text-lg font-bold text-[#010F1C] mb-6">Order Summary</h2>
+
+          <!-- Items -->
+          <div class="space-y-3 mb-6 max-h-64 overflow-y-auto">
+            <div *ngFor="let item of cartService.cartItems()" class="flex justify-between text-sm pb-3 border-b border-[#EAEBED]">
+              <div>
+                <p class="text-[#010F1C] font-medium line-clamp-1">{{item.name}}</p>
+                <p class="text-xs text-[#55585B]">Qty: {{item.quantity}}</p>
+              </div>
+              <p class="text-[#010F1C] font-medium">${{(item.price * item.quantity).toFixed(2)}}</p>
+            </div>
+          </div>
+
+          <!-- Totals -->
+          <div class="space-y-3 border-t border-[#EAEBED] pt-6 mb-6">
+            <div class="flex justify-between text-sm">
+              <span class="text-[#55585B]">Subtotal</span>
+              <span class="text-[#010F1C] font-medium">${{cartTotal.toFixed(2)}}</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-[#55585B]">Shipping</span>
+              <span class="text-[#010F1C] font-medium">$10.00</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-[#55585B]">Tax (10%)</span>
+              <span class="text-[#010F1C] font-medium">${{(cartTotal * 0.1).toFixed(2)}}</span>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="flex justify-between items-center border-t border-[#EAEBED] pt-6">
+            <span class="text-lg font-bold text-[#010F1C]">Total</span>
+            <span class="text-3xl font-extrabold text-[#405FF2]">${{totalAmount.toFixed(2)}}</span>
+          </div>
+
+          <!-- Security Info -->
+          <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+            <p class="text-xs text-[#405FF2] font-medium flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+              </svg>
+              Secure & Encrypted
+            </p>
+            <p class="text-xs text-[#55585B] mt-2">
+              Your payment information is protected by SSL encryption
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

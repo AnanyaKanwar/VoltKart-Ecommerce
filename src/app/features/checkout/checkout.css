@@ -1,0 +1,11 @@
+/* Checkout Page Styles */
+
+.sticky {
+  position: sticky;
+}
+
+@media (max-width: 1024px) {
+  .sticky {
+    position: static;
+  }
+}

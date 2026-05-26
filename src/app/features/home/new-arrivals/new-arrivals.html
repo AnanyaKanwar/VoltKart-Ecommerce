@@ -1,0 +1,58 @@
+        <section class="py-6 sm:py-10 lg:py-16 px-4 sm:px-6 lg:px-20">
+      <div class="mx-auto w-full max-w-[1320px] px-2 sm:px-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
+          <img src="/assets/Icons/newarrivals.png" alt="New Arrivals" width="200" height="40" class="h-8 sm:h-10 w-auto" />
+          <div class="flex gap-2">
+            <button id="arrival-prev" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#EAEBED] flex items-center justify-center hover:bg-[#f5f5f5] flex-shrink-0">
+              <img src="/assets/Icons/lessthan.png" alt="Prev" width="16" height="16" class="w-3 sm:w-4 h-3 sm:h-4" />
+            </button>
+            <button id="arrival-next" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#EAEBED] flex items-center justify-center hover:bg-[#f5f5f5] flex-shrink-0">
+              <img src="/assets/Icons/greaterthan.png" alt="Next" width="16" height="16" class="w-3 sm:w-4 h-3 sm:h-4" />
+            </button>
+          </div>
+        </div>
+        <div id="new-arrivals-container" class="flex overflow-x-auto gap-4 sm:gap-6 pb-3 sm:pb-4 scroll-smooth">
+          <div *ngFor="let product of newArrivalProducts()" 
+            (click)="goToProductDetail(product._id)"
+            class="new-arrival-card flex-shrink-0 w-56 cursor-pointer hover:shadow-lg transition-shadow">
+            <!-- Image Container -->
+            <div class="new-arrival-card-image-container relative">
+              <img [src]="product.image" [alt]="product.name" class="new-arrival-card-image" />
+              <!-- Like and Cart Buttons at Top Left -->
+              <div class="new-arrival-actions">
+                <button class="like-btn action-btn" title="Add to Favorites" (click)="addProductToLiked(product); $event.stopPropagation()" [class.liked]="isLiked(product._id)">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </button>
+                <button class="action-btn cart-btn" title="Add to Cart" (click)="addProductToCart(product); $event.stopPropagation()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="new-arrival-card-content">
+              <p class="new-arrival-card-category">{{ product.category }}</p>
+              <h3 class="new-arrival-card-name">{{ product.name }}</h3>
+              
+              <!-- Rating -->
+              <div class="new-arrival-card-rating">
+                <span class="stars-small">{{ getStarRating(product.rating) }}</span>
+                <span class="review-count-small">({{ product.reviews }} Review{{ product.reviews !== 1 ? 's' : '' }})</span>
+              </div>
+
+              <!-- Pricing -->
+              <div class="new-arrival-card-pricing">
+                <span class="original-price-small" *ngIf="product.originalPrice">${{ product.originalPrice.toFixed(2) }}</span>
+                <span class="new-arrival-price">${{ product.price.toFixed(2) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

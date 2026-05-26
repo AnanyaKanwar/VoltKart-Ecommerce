@@ -1,0 +1,28 @@
+/* Latest Products Page Styles - Home Page Consistent */
+
+/* Like Button Styling */
+.action-btn.like-btn.liked svg {
+  color: #e53e3e !important;
+}
+
+/* Product Card Hover */
+.product-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(64, 95, 242, 0.15) !important;
+}
+
+.product-card:hover {
+  box-shadow: 0 12px 32px rgba(64, 95, 242, 0.25), 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  border-color: rgba(64, 95, 242, 0.3) !important;
+  transform: translateY(-8px);
+}
+
+/* Image Hover Scale */
+.product-card img {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+

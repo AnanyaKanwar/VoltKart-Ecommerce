@@ -1,0 +1,79 @@
+    <section class="py-8 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-20">
+      <div class="mx-auto w-full max-w-[1320px] px-2 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Left Banner -->
+          <div class="rounded-lg relative overflow-hidden">
+            <div class="h-[280px] border-4 border-[#FF3494] flex items-stretch bg-white">
+              <!-- Left Content -->
+              <div class="flex-1 flex flex-col justify-between p-4">
+                <div>
+                  <h2 class="text-lg font-bold text-[#1a1a1a] mb-2">Electronics<br/>Gadgets</h2>
+                  <div class="w-12 border-b-[3px] mb-3 border-[#405FF2]"></div>
+                  <ul class="space-y-1 mb-4">
+                    <li class="text-xs text-[#55585B] font-medium">• Microscope</li>
+                    <li class="text-xs text-[#55585B] font-medium">• Remote Control</li>
+                    <li class="text-xs text-[#55585B] font-medium">• Monitor</li>
+                    <li class="text-xs text-[#55585B] font-medium">• Thermometer</li>
+                    <li class="text-xs text-[#55585B] font-medium">• Backpack</li>
+                    <li class="text-xs text-[#55585B] font-medium">• Headphones</li>
+                  </ul>
+                </div>
+                <a href="#" class="text-xs font-semibold text-[#1a1a1a] hover:text-[#405FF2]">More Products →</a>
+              </div>
+
+              <!-- Right Image -->
+              <div class="flex-shrink-0 flex items-center justify-center pr-2 pt-11">
+                <img 
+                  src="/assets/Images/electronicGadget/electronicGirl.png" 
+                  alt="Electronics Gadgets"
+                  class="h-auto w-[140px] object-contain"
+                />
+              </div>
+              
+            </div>
+                        <img src="/assets/Images/electronicGadget/selected.png" alt="Women" width="300" height="200" class="w-full mt-3 sm:mt-5" loading="lazy" />
+
+          </div>
+          <!-- Products Grid -->
+          <div class="lg:col-span-3">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-4">
+              <div *ngFor="let product of electronicsProducts()" 
+                (click)="goToProductDetail(product._id)"
+                class="electronics-card cursor-pointer hover:shadow-lg transition-shadow">
+                <div class="electronics-image-container">
+                  <img [src]="product.image" [alt]="product.name" class="electronics-image" />
+                  <div *ngIf="product.discount" class="discount-badge">-{{ product.discount }}%</div>
+                  <!-- Like and Cart Buttons at Top Left -->
+                  <div class="electronics-actions">
+                    <button class="action-btn like-btn" title="Add to Favorites" (click)="addProductToLiked(product); $event.stopPropagation()" [class.liked]="isLiked(product._id)">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                      </svg>
+                    </button>
+                    <button class="action-btn cart-btn" title="Add to Cart" (click)="addProductToCart(product); $event.stopPropagation()">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="electronics-info">
+                  <p class="electronics-category">{{ product.category }}</p>
+                  <h3 class="electronics-name">{{ product.name }}</h3>
+                  <div class="electronics-rating">
+                    <span class="stars-small">{{ getStarRating(product.rating) }}</span>
+                    <span class="review-count">({{ product.reviews }} Review{{ product.reviews !== 1 ? 's' : '' }})</span>
+                  </div>
+                  <div class="electronics-pricing">
+                    <span class="original-price">${{ product.originalPrice?.toFixed(2) }}</span>
+                    <span class="current-price">${{ product.price.toFixed(2) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

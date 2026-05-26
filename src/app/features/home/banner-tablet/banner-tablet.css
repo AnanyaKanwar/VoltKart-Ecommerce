@@ -1,0 +1,134 @@
+/* Banner Slider Styling */
+section {
+  display: flex;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: slideInFromBottom 0.8s ease-out;
+  transition: all 0.5s ease-in-out;
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Text smooth transitions */
+h2, p {
+  transition: opacity 0.5s ease-in-out;
+}
+
+/* Right Image Container */
+[class*="w-1/2"] {
+  z-index: 5;
+  position: relative;
+}
+
+[class*="w-1/2"] img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+@keyframes zoomInImage {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Button styling */
+button:has(img) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+button:has(img):hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Shop now button */
+.text-white.bg-black {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.text-white.bg-black:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Discount badge animation */
+[class*="bg-gradient-to-br"] {
+  animation: badgePulse 2s ease-in-out infinite;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Indicators */
+.rounded-full {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rounded-full:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Navigation button enhanced effects */
+button[aria-label*="Previous"],
+button[aria-label*="Next"] {
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+}
+
+button[aria-label*="Previous"]:hover,
+button[aria-label*="Next"]:hover {
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  section {
+    width: 100%;
+    height: auto;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    min-height: 300px;
+    padding: 1rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+

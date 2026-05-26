@@ -1,0 +1,73 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 px-4 sm:px-6 lg:px-20 py-10 sm:py-16">
+  <!-- Page Title -->
+  <div class="max-w-[1320px] mx-auto mb-12">
+    <h1 class="text-4xl sm:text-5xl font-bold text-[#010F1C] mb-4">Shop by Category</h1>
+    <p class="text-gray-600 text-lg">Browse our collection of premium electronics, wearables, and accessories</p>
+  </div>
+
+  <!-- Categories Grid -->
+  <div class="max-w-[1320px] mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Category Cards -->
+      <div 
+        *ngFor="let category of categories"
+        (click)="navigateToCategory(category.link)"
+        class="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group overflow-hidden"
+      >
+        <!-- Image Section -->
+        <div class="relative h-64 bg-gradient-to-br from-[#405ff2]/10 to-[#010F1C]/5 overflow-hidden flex items-center justify-center">
+          <!-- Icon/Placeholder -->
+          <div class="text-7xl opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+            {{ category.icon }}
+          </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="p-6">
+          <h3 class="text-2xl font-bold text-[#010F1C] mb-2">
+            {{ category.name }}
+          </h3>
+          <p class="text-gray-600 text-sm mb-4">
+            {{ category.description }}
+          </p>
+          
+          <!-- View Button -->
+          <button 
+            class="w-full bg-[#010F1C] text-white py-3 rounded-lg font-semibold hover:bg-[#02203a] transition duration-300 flex items-center justify-center gap-2 group-hover:translate-x-1"
+          >
+            Explore Now
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="max-w-[1320px] mx-auto mt-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Feature 1 -->
+      <div class="bg-white rounded-lg p-6 shadow-md">
+        <div class="text-4xl mb-4">🚚</div>
+        <h4 class="text-lg font-bold text-[#010F1C] mb-2">Free Shipping</h4>
+        <p class="text-gray-600 text-sm">On orders above $570</p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="bg-white rounded-lg p-6 shadow-md">
+        <div class="text-4xl mb-4">💯</div>
+        <h4 class="text-lg font-bold text-[#010F1C] mb-2">Authentic Products</h4>
+        <p class="text-gray-600 text-sm">100% genuine and original items</p>
+      </div>
+
+      <!-- Feature 3 -->
+      <div class="bg-white rounded-lg p-6 shadow-md">
+        <div class="text-4xl mb-4">🔒</div>
+        <h4 class="text-lg font-bold text-[#010F1C] mb-2">Secure Payment</h4>
+        <p class="text-gray-600 text-sm">Safe and encrypted transactions</p>
+      </div>
+    </div>
+  </div>
+</div>

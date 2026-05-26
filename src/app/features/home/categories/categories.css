@@ -1,0 +1,137 @@
+/* Categories Section CSS */
+
+.categories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  flex: 0 1 auto;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+}
+
+.category-circle {
+  width: 140px;
+  height: 140px;
+  min-width: 140px;
+  border-radius: 50%;
+  background-color: #D4F1F4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-card:hover .category-circle {
+  background-color: #b8e8ed;
+}
+
+.category-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.category-title {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #010F1C;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.4;
+}
+
+.category-count {
+  font-size: 0.875rem;
+  color: #55585B;
+  margin: 0;
+}
+
+/* Tablet/Landscape Responsive */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .categories-grid {
+    gap: 2rem;
+  }
+
+  .category-circle {
+    width: 160px;
+    height: 160px;
+    min-width: 160px;
+  }
+
+  .category-img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .category-title {
+    font-size: 1.025rem;
+  }
+}
+
+/* Desktop Responsive */
+@media (min-width: 1024px) {
+  .categories-grid {
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .category-card {
+    flex: 1;
+    max-width: 200px;
+  }
+
+  .category-circle {
+    width: 180px;
+    height: 180px;
+    min-width: 180px;
+  }
+
+  .category-img {
+    width: 128px;
+    height: 128px;
+  }
+
+  .category-title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+  .categories-grid {
+    gap: 1rem;
+  }
+
+  .category-circle {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+  }
+
+  .category-img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .category-title {
+    font-size: 0.875rem;
+  }
+
+  .category-count {
+    font-size: 0.75rem;
+  }
+}

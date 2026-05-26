@@ -1,0 +1,23 @@
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.animate-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Prevent horizontal scrollbar */
+app-root {
+  display: block;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+

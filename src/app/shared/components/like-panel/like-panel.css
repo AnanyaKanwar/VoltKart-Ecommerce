@@ -1,0 +1,407 @@
+/* Backdrop */
+.like-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Like Panel - Slide-out from left */
+.like-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.like-panel.open {
+  transform: translateX(0);
+}
+
+/* Responsive: Mobile to tablet */
+@media (max-width: 768px) {
+  .like-panel {
+    max-width: 100%;
+  }
+}
+
+/* Like Header */
+.like-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 20px;
+  background: linear-gradient(135deg, #405ff2 0%, #4575ea 100%);
+  box-shadow: 0 4px 12px rgba(64, 95, 242, 0.15);
+}
+
+.like-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: white;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.close-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+}
+
+.close-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.08) rotate(90deg);
+}
+
+.close-btn:active {
+  transform: scale(0.95);
+}
+
+/* Like Items Container */
+.like-items-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+
+/* Liked Items List */
+.like-items {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Like Item Card */
+.like-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 40px;
+  gap: 16px;
+  align-items: start;
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.like-item:hover {
+  border-color: #405ff2;
+  box-shadow: 0 6px 20px rgba(64, 95, 242, 0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+  .like-item {
+    grid-template-columns: 70px 1fr;
+    gap: 10px;
+  }
+}
+
+/* Like Item Image */
+.like-item-image {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #e8f0ff 0%, #f0f5ff 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #f0f0f0;
+}
+
+.like-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+
+/* Like Item Details */
+.like-item-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  grid-column: 1 / -1;
+}
+
+.like-item-details h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1a1a1a;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.item-category {
+  margin: 6px 0 0 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.item-price {
+  margin: 6px 0 0 0;
+  font-size: 1.1rem;
+  color: #405ff2;
+  font-weight: 700;
+}
+
+/* Like Item Actions */
+.like-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d0d0d0;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+}
+
+.remove-btn:hover {
+  background-color: #e8f0ff;
+  color: #405ff2;
+  transform: scale(1.05);
+}
+
+/* Like Footer with Subtotal */
+.like-footer {
+  padding: 24px 20px;
+  border-top: 2px solid #f0f0f0;
+  background: linear-gradient(to bottom, #ffffff 0%, #f9fafb 100%);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.subtotal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #f0f0f0;
+}
+
+.subtotal-label {
+  font-size: 1rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.subtotal-amount {
+  font-size: 1.6rem;
+  color: #405ff2;
+  font-weight: 800;
+}
+
+.delivery-info {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 0;
+}
+
+.delivery-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.add-all-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #405ff2 0%, #4575ea 100%);
+  color: white;
+  border: none;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(64, 95, 242, 0.3);
+  letter-spacing: -0.3px;
+}
+
+.add-all-btn:hover {
+  background: linear-gradient(135deg, #4575ea 0%, #405ff2 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(64, 95, 242, 0.4);
+}
+
+.add-all-btn:active {
+  transform: translateY(0);
+}
+
+/* Empty Like State */
+.empty-like {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #a5a5a5;
+}
+
+.empty-like svg {
+  color: #d0d0d0;
+  margin-bottom: 20px;
+  opacity: 0.4;
+  width: 64px;
+  height: 64px;
+}
+
+.empty-like p {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin: 0 0 24px 0;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.continue-shopping-btn {
+  background: linear-gradient(135deg, #405ff2 0%, #4575ea 100%);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(64, 95, 242, 0.2);
+}
+
+.continue-shopping-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 20, 147, 0.35);
+}
+
+/* Like Notification Toast */
+.like-notification {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  background: linear-gradient(135deg, #405ff2 0%, #4575ea 100%);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(64, 95, 242, 0.25), 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 60;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transform: translateX(-150px);
+}
+
+.like-notification.show {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  animation: slideInFromLeft 0.3s ease-in-out;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.notification-content svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 768px) {
+  .like-notification {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
+}
+
+/* Scrollbar Styling */
+.like-items-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.like-items-container::-webkit-scrollbar-track {
+  background: #f5f5f5;
+  border-radius: 10px;
+}
+
+.like-items-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #405ff2, #4575ea);
+  border-radius: 10px;
+  border: 2px solid #f5f5f5;
+  background-clip: content-box;
+}
+
+.like-items-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #4575ea, #405ff2);
+  background-clip: content-box;
+}

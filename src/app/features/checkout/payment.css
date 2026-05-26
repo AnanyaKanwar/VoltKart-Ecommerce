@@ -1,0 +1,10 @@
+/* Payment Page Styles */
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(64, 95, 242, 0.1);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
