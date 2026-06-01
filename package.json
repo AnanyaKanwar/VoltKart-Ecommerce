@@ -1,0 +1,13 @@
+{
+  "name": "voltkart-monorepo-root",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Root deploy shim for VoltKart backend",
+  "scripts": {
+    "install:backend": "npm --prefix VoltKartBackend install",
+    "build": "npm --prefix VoltKartBackend run build",
+    "start": "npm --prefix VoltKartBackend run start",
+    "dev": "npm --prefix VoltKartBackend run dev",
+    "test": "npm --prefix VoltKartBackend run test"
+  }
+}
