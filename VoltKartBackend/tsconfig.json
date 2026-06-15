@@ -7,8 +7,6 @@
     "rootDir": ".",
     "esModuleInterop": true,
     "moduleDetection": "force",
-    "types": ["node", "jest"],
-    "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "strict": false,
